@@ -19,13 +19,13 @@ public class Main {
         app.get("/health", ctx -> ctx.result("OK"));
 
         app.get("/api/v1/books", ctx -> {
-            ctx.header("X-Node", nodeId);
+            ctx.header("X-Catalog-Node", nodeId);
             ctx.contentType("application/json");
             ctx.result("{\"version\":\"v1\",\"node\":\"" + nodeId + "\",\"books\":[\"Clean Code\",\"DDIA\"]}");
         });
 
         app.get("/api/v2/books", ctx -> {
-            ctx.header("X-Node", nodeId);
+            ctx.header("X-Catalog-Node", nodeId);
             ctx.contentType("application/json");
             ctx.result("{\"version\":\"v2\",\"node\":\"" + nodeId + "\",\"books\":[{\"title\":\"Clean Code\"},{\"title\":\"DDIA\"}]}");
         });
