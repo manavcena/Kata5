@@ -30,3 +30,32 @@ Todos los contenedores comparten la red interna de Docker **`kata5-net`**.
 **Compilar y arrancar:**
 ```bash
 docker compose up --build -d
+```
+**Apagar el entorno:**
+```bash
+docker compose down
+```
+## 5. Correspondencia de rutas y comandos de comprobación
+| Ruta pública (NGINX) | Upstream | Servicio en Consul |
+| :--- | :--- | :--- |
+| `http://localhost:8088/api/v1/books` | `catalog_v1_upstream` | `catalog-v1` |
+| `http://localhost:8088/api/v2/books` | `catalog_v2_upstream` | `catalog-v2` |
+
+* **Reparto inicial:** `bash test.sh`
+* **Baja de una réplica (sin recargar NGINX):** `docker compose stop catalog-v1-a && sleep 6 && bash test.sh`
+* **Alta de la réplica:** `docker compose start catalog-v1-a && sleep 6 && bash test.sh`
+
+## 6. Vídeo explicativo
+* **Enlace:** ``
+
+## 7. Repetición de la kata y variaciones
+1. **Repetición 1:** Despliegue inicial en el puerto `8080`, ajuste a Java 17, comodín `kata5-*.jar` y `-recursor=127.0.0.11` en Consul. Prueba de baja/alta con `catalog-v1-a`.
+2. **Repetición 2:** Cambio del puerto público de NGINX de `8080` a `8088` y actualización de `test.sh`. Prueba de baja/alta con `catalog-v2-a`.
+3. **Repetición 3:** Renombrado de la cabecera HTTP de `X-Node` a `X-Catalog-Node` en `Main.java` y `test.sh`, con recompilación de imágenes.
+
+## 8. Evidencias de verificación
+* **Consul UI:** `http://localhost:8500` muestra `catalog-v1` y `catalog-v2` con 2 instancias activas (*passing*).
+* **Salida de `bash test.sh` (reparto alterno):**
+  * `/api/v1/books`: alterna entre `X-Catalog-Node: v1-node-1` y `X-Catalog-Node: v1-node-2`.
+  * `/api/v2/books`: alterna entre `X-Catalog-Node: v2-node-1` y `X-Catalog-Node: v2-node-2`.
+* **Failover comprobado:** Al detener `catalog-v1-a`, `/api/v1/books` responde únicamente con `v1-node-2`. Al volver a arrancarlo, `v1-node-1` se reincorpora automáticamente.
