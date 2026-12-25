@@ -46,7 +46,7 @@ docker compose down
 * **Alta de la réplica:** `docker compose start catalog-v1-a && sleep 6 && bash test.sh`
 
 ## 6. Vídeo explicativo
-* **Enlace:** ``
+* **Enlace:** `https://youtu.be/6F95sMR9k8E`
 
 ## 7. Repetición de la kata y variaciones
 1. **Repetición 1:** Despliegue inicial en el puerto `8080`, ajuste a Java 17, comodín `kata5-*.jar` y `-recursor=127.0.0.11` en Consul. Prueba de baja/alta con `catalog-v1-a`.
